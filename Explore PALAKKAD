@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PALAKKAD | The Gateway to Kerala</title>
+<meta name="description" content="Discover Palakkad, Kerala. Explore breathtaking landscapes, heritage, culture and unforgettable travel experiences.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --green: #172c22;
+  --green2: #243d2e;
+  --gold: #c6a56b;
+  --cream: #f5f2e9;
+  --white: #fff;
+  --muted: #a9b5a9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--green);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+nav {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  padding: 27px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 20;
+  color: white;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  letter-spacing: 5px;
+}
+
+.logo small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 4px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.navlinks {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+
+.navlinks a {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.navlinks a:hover { color: var(--gold); }
+
+.nav-cta {
+  border: 1px solid var(--gold);
+  padding: 12px 20px;
+}
+
+.menu-btn {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 760px;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 10%;
+  color: white;
+  background:
+  linear-gradient(90deg,rgba(7,20,13,.83),rgba(7,20,13,.12)),
+  url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2200&q=90')
+  center/cover;
+}
+
+.hero-content { max-width: 760px; }
+
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 5px;
+  font-size: 11px;
+  margin-bottom: 27px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(65px, 11vw, 140px);
+  font-weight: 400;
+  line-height: .92;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  color: #e0e7df;
+  font-size: 14px;
+  line-height: 2;
+  max-width: 450px;
+  margin: 32px 0;
+}
+
+.btn {
+  display: inline-block;
+  padding: 17px 30px;
+  background: var(--gold);
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-4px);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  right: 7%;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.scroll {
+  position: absolute;
+  bottom: 35px;
+  left: 7%;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+section { padding: 110px 8%; }
+
+.section-tag {
+  color: #a88950;
+  letter-spacing: 4px;
+  font-size: 10px;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px,5vw,65px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.intro p {
+  color: #69736b;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.intro-image {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid #d8d5c9;
+  margin-top: 35px;
+  padding-top: 25px;
+  gap: 20px;
+}
+
+.stat strong {
+  font-family: 'Playfair Display',serif;
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.stat span {
+  display: block;
+  color: #858b80;
+  font-size: 10px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+
+.destinations { background: #eae8de; }
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 50px;
+  gap: 20px;
+}
+
+.section-heading p {
+  max-width: 320px;
+  color: #788078;
+  line-height: 1.8;
+  font-size: 13px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.card {
+  background: white;
+  overflow: hidden;
+  transition: .4s;
+}
+
+.card:hover { transform: translateY(-9px); }
+
+.card-image {
+  overflow: hidden;
+  height: 300px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .6s;
+}
+
+.card:hover img { transform: scale(1.07); }
+
+.card-info { padding: 26px; }
+
+.card-info small {
+  color: #aa8c54;
+  letter-spacing: 2px;
+  font-size: 9px;
+}
+
+.card-info h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 27px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.card-info p {
+  color: #788078;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.card-link {
+  display: inline-block;
+  margin-top: 22px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 5px;
+}
+
+.experience {
+  background: var(--green);
+  color: white;
+  text-align: center;
+}
+
+.experience .section-title { margin-bottom: 60px; }
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 50px;
+}
+
+.exp-item {
+  border-top: 1px solid #607064;
+  padding-top: 28px;
+}
+
+.exp-number {
+  font-family: 'Playfair Display',serif;
+  color: var(--gold);
+  font-size: 35px;
+}
+
+.exp-item h3 {
+  font-family: 'Playfair Display',serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin: 18px 0;
+}
+
+.exp-item p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.gallery { background: var(--cream); }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  grid-template-rows: 220px 220px;
+  gap: 15px;
+  margin-top: 45px;
+}
+
+.gallery-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.gallery-grid img:hover { filter: brightness(.75); }
+
+.gallery-grid .large {
+  grid-row: span 2;
+}
+
+.cta {
+  min-height: 440px;
+  background:
+  linear-gradient(rgba(12,32,20,.72),rgba(12,32,20,.72)),
+  url('https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=2000&q=85')
+  center/cover;
+  color: white;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.cta .section-title {
+  max-width: 750px;
+  margin-bottom: 25px;
+}
+
+.cta p {
+  color: #d7ded7;
+  font-size: 13px;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+footer {
+  background: #101e17;
+  color: white;
+  padding: 65px 8% 25px;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 60px;
+  padding-bottom: 50px;
+}
+
+.footer-brand {
+  font-family: 'Playfair Display',serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+}
+
+.footer-main p {
+  color: #9aa69b;
+  font-size: 12px;
+  line-height: 2;
+  max-width: 330px;
+  margin-top: 20px;
+}
+
+.footer-col h4 {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 22px;
+}
+
+.footer-col a {
+  display: block;
+  color: #a9b5a9;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.footer-col a:hover { color: white; }
+
+.copyright {
+  border-top: 1px solid #34443a;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  color: #829085;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:850px) {
+  .navlinks {
+    display: none;
+    position: absolute;
+    top: 85px;
+    left: 5%;
+    width: 90%;
+    background: #172c22;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .navlinks.active { display: flex; }
+  .menu-btn { display: block; }
+
+  .intro { grid-template-columns: 1fr; gap: 35px; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .experience-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 180px 180px; }
+  .gallery-grid .large { grid-row: span 2; }
+  .footer-main { grid-template-columns: 1fr 1fr; }
+  .footer-main > div:first-child { grid-column: span 2; }
+}
+
+@media(max-width:550px) {
+  section { padding: 75px 6%; }
+  nav { padding: 22px 6%; }
+  .hero { min-height: 720px; padding: 0 7%; }
+  .hero h1 { font-size: 72px; }
+  .hero-bottom { right: 7%; font-size: 8px; }
+  .scroll { left: 7%; font-size: 8px; }
+  .cards { grid-template-columns: 1fr; }
+  .section-heading { display: block; }
+  .section-heading p { margin-top: 20px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 200px 160px 160px; gap: 9px; }
+  .footer-main { grid-template-columns: 1fr 1fr; gap: 30px; }
+  .copyright { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">
+    PALAKKAD
+    <small>KERALA · INDIA</small>
+  </a>
+
+  <div class="navlinks" id="navlinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#destinations">DESTINATIONS</a>
+    <a href="#experiences">EXPERIENCES</a>
+    <a href="#gallery">GALLERY</a>
+    <a href="#contact" class="nav-cta">PLAN YOUR VISIT</a>
+  </div>
+
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Open navigation">☰</button>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">DISCOVER THE BEAUTY OF KERALA</div>
+    <h1>Beyond<br>the <span>Ordinary.</span></h1>
+    <p>
+      Where mountains touch the clouds, forests whisper stories,
+      and every journey becomes a memory. Welcome to Palakkad.
+    </p>
+    <a href="#destinations" class="btn">EXPLORE PALAKKAD ↗</a>
+  </div>
+  <div class="scroll">SCROLL TO DISCOVER ↓</div>
+  <div class="hero-bottom">10°46' N &nbsp; 76°39' E</div>
+</header>
+
+<!-- ABOUT -->
+
+<section id="about">
+  <div class="intro">
+    <div>
+      <div class="section-tag">01 — THE LAND</div>
+      <h2 class="section-title">
+        A place where<br>nature tells its<br>own story.
+      </h2>
+      <br>
+      <p>
+        Nestled between the Western Ghats and the plains of Kerala,
+        Palakkad is a destination of extraordinary beauty.
+        From mist-covered mountains and ancient forts to peaceful
+        villages and rich cultural traditions, this land offers
+        an experience unlike any other.
+      </p>
+      <br>
+      <p>
+        Known as the Gateway of Kerala, Palakkad invites you to slow
+        down, breathe deeply and discover the beauty of the unexplored.
+      </p>
+
+      <div class="stats">
+        <div class="stat">
+          <strong>Nature</strong>
+          <span>WILD BEAUTY</span>
+        </div>
+        <div class="stat">
+          <strong>Heritage</strong>
+          <span>RICH CULTURE</span>
+        </div>
+        <div class="stat">
+          <strong>Adventure</strong>
+          <span>NEW EXPERIENCES</span>
+        </div>
+      </div>
+    </div>
+
+    <img class="intro-image"
+      src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=85"
+      alt="Lush green forest">
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="destinations" id="destinations">
+  <div class="section-heading">
+    <div>
+      <div class="section-tag">02 — EXPLORE</div>
+      <h2 class="section-title">Places worth<br>getting lost in.</h2>
+    </div>
+    <p>
+      Discover breathtaking landscapes, peaceful escapes
+      and unforgettable destinations across Palakkad.
+    </p>
+  </div>
+
+  <div class="cards">
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Mountain landscape">
+      </div>
+      <div class="card-info">
+        <small>01 / MOUNTAINS</small>
+        <h3>Nelliyampathy</h3>
+        <p>Misty hills, winding roads, tea plantations and breathtaking mountain views.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Nelliyampathy+Palakkad" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85" alt="Forest landscape">
+      </div>
+      <div class="card-info">
+        <small>02 / WILDERNESS</small>
+        <h3>Silent Valley</h3>
+        <p>Explore one of India's remarkable tropical evergreen rainforest landscapes.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Silent+Valley+National+Park" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Lake landscape">
+      </div>
+      <div class="card-info">
+        <small>03 / WATER & NATURE</small>
+        <h3>Malampuzha</h3>
+        <p>A beautiful destination featuring a dam, gardens and scenic surroundings.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Malampuzha+Dam+Palakkad" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Waterfall landscape">
+      </div>
+      <div class="card-info">
+        <small>04 / WATERFALLS</small>
+        <h3>Dhoni Hills</h3>
+        <p>A scenic trekking destination surrounded by forests and natural beauty.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Dhoni+Hills+Palakkad" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Lake and mountains">
+      </div>
+      <div class="card-info">
+        <small>05 / SCENIC ESCAPE</small>
+        <h3>Meenvallam</h3>
+        <p>Discover the natural charm of waterfalls and lush green surroundings.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Meenvallam+Waterfalls+Palakkad" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-image">
+        <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=85" alt="Historic architecture">
+      </div>
+      <div class="card-info">
+        <small>06 / HERITAGE</small>
+        <h3>Palakkad Fort</h3>
+        <p>Step into history at this iconic fort surrounded by beautiful greenery.</p>
+        <a class="card-link" href="https://www.google.com/maps/search/?api=1&query=Palakkad+Fort" target="_blank">EXPLORE LOCATION ↗</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- EXPERIENCES -->
+
+<section class="experience" id="experiences">
+  <div class="section-tag">03 — EXPERIENCES</div>
+  <h2 class="section-title">More than just a destination.</h2>
+
+  <div class="experience-grid">
+    <div class="exp-item">
+      <div class="exp-number">01</div>
+      <h3>Into the Wild</h3>
+      <p>Experience the beauty of forests, wildlife, trekking and untouched nature.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-number">02</div>
+      <h3>Slow Living</h3>
+      <p>Find peace in village life, mountain views, fresh air and quiet moments.</p>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-number">03</div>
+      <h3>Culture & Heritage</h3>
+      <p>Discover local traditions, historic landmarks, food and cultural stories.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section class="gallery" id="gallery">
+  <div class="section-tag">04 — VISUAL JOURNAL</div>
+  <h2 class="section-title">Palakkad, through<br>a different lens.</h2>
+
+  <div class="gallery-grid">
+    <img class="large" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1000&q=85" alt="Wildlife and nature">
+    <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=85" alt="Nature landscape">
+    <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=85" alt="Forest">
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=85" alt="Mountain lake">
+    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85" alt="Mountain scenery">
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="cta" id="contact">
+  <div class="section-tag">05 — YOUR JOURNEY STARTS HERE</div>
+  <h2 class="section-title">The mountains are calling.<br>Will you answer?</h2>
+  <p>
+    Make your next journey unforgettable.<br>
+    Discover the magic of Palakkad.
+  </p>
+  <a href="https://www.google.com/maps/search/?api=1&query=Tourist+Places+in+Palakkad+Kerala" target="_blank" class="btn">PLAN YOUR JOURNEY ↗</a>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="footer-brand">PALAKKAD</div>
+      <p>
+        A digital journey through the landscapes, culture
+        and timeless beauty of Palakkad, Kerala.
+        Discover more. Travel deeper.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>EXPLORE</h4>
+      <a href="#about">About Palakkad</a>
+      <a href="#destinations">Destinations</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#gallery">Gallery</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>DISCOVER MORE</h4>
+      <a href="https://www.keralatourism.org/" target="_blank">Kerala Tourism</a>
+      <a href="https://www.google.com/maps/search/Palakkad+Kerala" target="_blank">Explore Map</a>
+      <a href="#contact">Plan Your Visit</a>
+    </div>
+  </div>
+
+  <div class="copyright">
+    <span>© 2026 PALAKKAD. ALL RIGHTS RESERVED.</span>
+    <span>MADE WITH LOVE FOR KERALA.</span>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('navlinks').classList.toggle('active');
+}
+
+document.querySelectorAll('.navlinks a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('navlinks').classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>
